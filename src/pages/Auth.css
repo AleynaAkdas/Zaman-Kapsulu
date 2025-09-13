@@ -1,0 +1,206 @@
+/* SAHNE ARKA PLAN */
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 30%, #1e1b4b, #0f172a);
+  background-attachment: fixed;
+  background-size: cover;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('/assets/auth-bg.svg') center/cover no-repeat;
+  opacity: 0.08;
+  transform: translateY(-20px);
+  animation: parallax 20s linear infinite;
+  z-index: 0;
+}
+
+@keyframes parallax {
+  0% { transform: translateY(-20px); }
+  50% { transform: translateY(20px); }
+  100% { transform: translateY(-20px); }
+}
+
+/* PANEL */
+.auth-panel {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 48px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  animation: fadeInScale 0.6s ease;
+  width: 100%;
+  max-width: 480px;
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* BAŞLIK */
+.auth-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 24px;
+  text-align: center;
+  animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* INPUTLAR */
+.auth-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: var(--accent1);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+}
+
+/* GRID */
+.auth-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.auth-mt {
+  margin-top: 24px;
+}
+
+/* BUTONLAR */
+.auth-solid {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-solid:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+}
+
+.auth-ghost {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.auth-ghost:hover {
+  border-color: var(--accent1);
+  color: var(--accent1);
+}
+
+.auth-txtbtn {
+  background: none;
+  border: none;
+  color: var(--accent2);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 6px 12px;
+  transition: color 0.2s ease;
+}
+
+.auth-txtbtn:hover {
+  color: var(--accent1);
+}
+
+/* NAV */
+.auth-navrow {
+  margin-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.auth-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* HATA MESAJI */
+.auth-error {
+  color: #ef4444;
+  font-size: 13px;
+  margin-top: 16px;
+  animation: fadeIn 0.4s ease;
+}
+
+.auth-muted {
+  color: var(--muted);
+}
+
+.auth-xs {
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .auth-panel {
+    padding: 32px;
+    border-radius: 12px;
+  }
+
+  .auth-grid2 {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-navrow {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .auth-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .auth-solid,
+  .auth-ghost {
+    width: 100%;
+  }
+}

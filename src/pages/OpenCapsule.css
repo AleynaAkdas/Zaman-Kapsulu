@@ -1,0 +1,174 @@
+/* PANEL */
+.vault-wrap {
+  padding: 96px 32px;
+  max-width: 960px;
+  margin: auto;
+}
+
+.vault-panel {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 48px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  animation: vault-fadeInScale 0.6s ease;
+}
+
+@keyframes vault-fadeInScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* BAŞLIK VE AÇIKLAMA */
+.vault-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.vault-muted {
+  color: var(--muted);
+}
+
+.vault-sm {
+  font-size: 14px;
+}
+
+.vault-xs {
+  font-size: 12px;
+}
+
+.vault-error {
+  color: #ef4444;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 12px;
+}
+
+/* DETAYLAR */
+.vault-details {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* META SATIRI */
+.vault-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vault-meta-value {
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--text);
+}
+
+/* GERİ SAYIM */
+.vault-countdown {
+  background: var(--accent1);
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  display: inline-block;
+  align-self: flex-start;
+  animation: vault-pulse 1.5s infinite;
+}
+
+@keyframes vault-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(124, 58, 237, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
+}
+
+/* İÇERİK KUTUSU */
+.vault-content-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  animation: vault-fadeInUp 0.4s ease;
+}
+
+@keyframes vault-fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.vault-pre {
+  white-space: pre-line;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* BUTONLAR */
+.vault-action-row {
+  margin-top: 32px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vault-ghost {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.vault-ghost:hover {
+  border-color: var(--accent1);
+  color: var(--accent1);
+}
+
+.vault-primary {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vault-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .vault-wrap {
+    padding: 64px 24px;
+  }
+
+  .vault-panel {
+    padding: 32px;
+    border-radius: 12px;
+  }
+
+  .vault-action-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .vault-ghost,
+  .vault-primary {
+    width: 100%;
+    text-align: center;
+  }
+}
